@@ -16,5 +16,8 @@
   "main": "main.js",
   "scripts": {
     "test": "node main"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0"
   }
 }
