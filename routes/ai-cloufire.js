@@ -1,3 +1,4 @@
+import "dotenv/config";
 async function run(model, input) {
     const response = await fetch(
         `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/ai/run/${model}`,
