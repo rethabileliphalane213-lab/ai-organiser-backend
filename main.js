@@ -7,7 +7,7 @@ app.use(cors)
 app.post("/",async(req,res)=>{
  try {
         const response = await ai.models.generateContent({
-            model: "gemini-3.8-flash",
+           model: "gemini-4-hydrogen"",
             contents: "Reply with exactly: Gemini connection successful."
         });
 
