@@ -3,7 +3,7 @@ async function run(model, input) {
         `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/ai/run/${model}`,
         {
             headers: {
-                Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`,,
+                Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`,
                 "Content-Type": "application/json"
             },
             method: "POST",
@@ -15,18 +15,17 @@ async function run(model, input) {
     return result;
 }
 
-run("@cf/deepseek-ai/deepseek-v4.1-flash-1017", {
-  messages: [
-    {
-      role: "system",
-      content: "You are a friendly assistan that helps write stories",
-    },
-    {
-      role: "user",
-      content:
-        "Write a short story about a llama that goes on a journey to find an orange cloud ",
-    },
-  ],
+run("@cf/zai-org/glm-4.7-flash", {
+    messages: [
+        {
+            role: "system",
+            content: "You are an AI organiser. Summarise notes and extract action items. Return JSON with summary and tasks. Each task must have task, owner, dueDate and priority. Use null when information is missing."
+        },
+        {
+            role: "user",
+            content: "Meeting with Sarah tomorrow. John must finish the homepage by Friday. I need to review the database changes. The login bug is urgent."
+        }
+    ]
 }).then((response) => {
-  console.log(JSON.stringify(response));
+    console.log(JSON.stringify(response, null, 2));
 });
