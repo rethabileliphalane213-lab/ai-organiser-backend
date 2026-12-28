@@ -5,7 +5,7 @@ console.log({
     accountIdLoaded: Boolean(process.env.CLOUDFLARE_ACCOUNT_ID),
     tokenLoaded: Boolean(process.env.CLOUDFLARE_API_TOKEN)
 });
-async function run(model, input) {
+async function run(model = "@cf/zai-org/glm-4.7-flash", input) {
     const response = await fetch(
         `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/ai/run/${model}`,
         {
