@@ -3,10 +3,11 @@ const app=express()
 import cors from "./routes/cors.js"
 import ai from"./routes/ai-model-config.js"
 import run from "./routes/ai-cloufire.js"
+import summariseRouter from "./routes/summariseRouter.js"
 app.use(express.json())
 app.use(cors)
 
-
+app/use("/summary",summariseRouter)
 app.post("/", async (req, res) => {
     try {
         const results = await run(
