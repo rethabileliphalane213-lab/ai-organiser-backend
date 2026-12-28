@@ -7,7 +7,7 @@ import summariseRouter from "./routes/summariseRouter.js"
 app.use(express.json())
 app.use(cors)
 
-app/use("/summarise",summariseRouter)
+app.use("/summarise",summariseRouter)
 app.post("/", async (req, res) => {
     try {
         const results = await run(
