@@ -3,7 +3,7 @@ import "dotenv/config";
 
 
 const corsOptions={
-    origin:[ process.env.FRONTEND_URL,process.env],
+    origin:[ process.env.FRONTEND_URL],
     optionsSuccessStatus:200
 }
 
