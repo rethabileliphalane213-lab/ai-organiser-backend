@@ -54,11 +54,6 @@ app.post("/", async (req, res) => {
     }
 })
 
-const port = 3000
-
-app.listen(port, () => {
-    console.log("port is running on", port)
-})
 
 
 const port=3000
