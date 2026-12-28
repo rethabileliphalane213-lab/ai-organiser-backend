@@ -25,7 +25,9 @@ app.post("/", async (req, res) => {
             }
         )
 
-        res.json(results)
+       res.json({
+    message: results.result.choices[0].message.content
+})
 
     } catch (e) {
         console.error(e)
