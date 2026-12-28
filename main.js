@@ -1,7 +1,7 @@
 import express from "express"
 const app=express()
 import cors from "./routes/cors.js"
-
+import ai from"./routes/ai-model-config.js"
 app.use(express.json())
 app.use(cors)
 app.post("/",async(req,res)=>{
