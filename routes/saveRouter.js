@@ -13,23 +13,25 @@ saveRouter.post("/", async (req, res) => {
 
   try {
     const result = await prisma.organiser.create({
-      data: {
-        originalText: data.originalText,
-        summary: data.summary,
+  data: {
+    originalText: data.originalText,
+    summary: data.summary,
 
-        actionItems: {
-          create: data.tasks.map(task => ({
-            description: task.description,
-            owner: task.owner,
-            dueDate: task.dueDate,
-            priority: task.priority
-          }))
-        }
-      },
-      include: {
-        actionItems: true
-      }
-    });
+    actionItems: {
+      create: data.tasks.map(task => ({
+        task: task.task,
+        owner: task.owner,
+        dueDate: task.dueDate,
+        priority: task.priority,
+        project: task.project,
+        status: task.status
+      }))
+    }
+  },
+  include: {
+    actionItems: true
+  }
+});
 
     res.status(201).json({
       message:"data Saved succesfully"
