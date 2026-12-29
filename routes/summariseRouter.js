@@ -38,13 +38,13 @@ message = message
   .replace(/```/g, "")
   .trim()
 
-const organisedData = JSON.parse(message)
+const objData = JSON.parse(message)
     console.log("here are the results:",results);
     console.log("here are the results:",message);
     
 res.json({
   success:true,
-  message:objdData
+  message:objData
 });
 
   }catch(e){
