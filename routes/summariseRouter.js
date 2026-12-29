@@ -12,17 +12,30 @@ summariseRouter.post("/" ,async(req,res)=>{
                 messages: [
                     {
                         role: "system",
-                        content: `You are an AI organiser.
+                        
+content: `You are an AI organiser.
+
 Analyse the user's notes and return a JSON object with:
 - summary: a short summary of the notes.
 - tasks: an array of action items.
+
 Each task must contain:
 - task: description of the action item.
 - owner: the person responsible, or null if not specified.
 - dueDate: the due date, or null if not specified.
 - priority: high, medium, or low. Use medium if priority is unclear.
+- status: pending or completed.
+- project: project name, or null if not specified.
+
+Rules:
+- Include both completed and pending tasks.
+- Mark tasks explicitly described as finished or completed as completed.
+- Mark unfinished tasks as pending.
+- Do not invent owners, deadlines, or project names.
+- Only assign high priority when the notes indicate urgency or importance.
 
 Return valid JSON only. Do not include Markdown code fences or additional explanations.`
+
                     },
                     {
                         role: "user",
