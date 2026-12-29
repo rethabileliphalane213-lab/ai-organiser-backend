@@ -1,18 +1,29 @@
-// use prisma-8
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
 
-capabilities {
-  +postgres18
-  +postgresDriver
+datasource db {
+  provider = "postgresql"
 }
 
 model Organiser {
-  id        Int       @id @default(autoincrement())
-  summary   String
-  task      String
-  createdAt DateTime  @default(now())
-  priority  String
-  owner     String
-  project   String
-  dueDate   DateTime?
-  status    String
+  id          Int          @id @default(autoincrement())
+  originalText String
+  summary     String
+  createdAt   DateTime     @default(now())
+
+  actionItems ActionItem[]
+}
+
+model ActionItem {
+  id          Int       @id @default(autoincrement())
+  description String
+  owner       String?
+  dueDate     DateTime?
+  priority    String?
+  completed   Boolean   @default(false)
+
+  organiserId Int
+  organiser   Organiser @relation(fields: [organiserId], references: [id], onDelete: Cascade)
 }
