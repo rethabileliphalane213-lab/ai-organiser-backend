@@ -47,7 +47,7 @@ saveRouter.get("/", async (req, res) => {
       }
     });
 
-    res.json(organisers);
+    res.json({data:organisers});
 
   } catch (error) {
     console.error(error);
