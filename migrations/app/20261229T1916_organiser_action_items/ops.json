@@ -1,0 +1,535 @@
+[
+  {
+    "id": "dropColumn.Organiser.dueDate",
+    "label": "Drop column \"dueDate\" from \"Organiser\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "dueDate",
+        "table": "Organiser"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"dueDate\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Organiser",
+          "dueDate"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"dueDate\" on \"Organiser\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"dueDate\"",
+        "sql": "ALTER TABLE \"public\".\"Organiser\" DROP COLUMN \"dueDate\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"dueDate\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Organiser",
+          "dueDate"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"dueDate\" on \"Organiser\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.Organiser.owner",
+    "label": "Drop column \"owner\" from \"Organiser\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "owner",
+        "table": "Organiser"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"owner\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Organiser",
+          "owner"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"owner\" on \"Organiser\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"owner\"",
+        "sql": "ALTER TABLE \"public\".\"Organiser\" DROP COLUMN \"owner\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"owner\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Organiser",
+          "owner"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"owner\" on \"Organiser\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.Organiser.priority",
+    "label": "Drop column \"priority\" from \"Organiser\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "priority",
+        "table": "Organiser"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"priority\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Organiser",
+          "priority"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"priority\" on \"Organiser\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"priority\"",
+        "sql": "ALTER TABLE \"public\".\"Organiser\" DROP COLUMN \"priority\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"priority\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Organiser",
+          "priority"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"priority\" on \"Organiser\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.Organiser.project",
+    "label": "Drop column \"project\" from \"Organiser\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "project",
+        "table": "Organiser"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"project\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Organiser",
+          "project"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"project\" on \"Organiser\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"project\"",
+        "sql": "ALTER TABLE \"public\".\"Organiser\" DROP COLUMN \"project\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"project\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Organiser",
+          "project"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"project\" on \"Organiser\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.Organiser.status",
+    "label": "Drop column \"status\" from \"Organiser\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "status",
+        "table": "Organiser"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"status\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Organiser",
+          "status"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"status\" on \"Organiser\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"status\"",
+        "sql": "ALTER TABLE \"public\".\"Organiser\" DROP COLUMN \"status\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"status\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Organiser",
+          "status"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"status\" on \"Organiser\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.Organiser.task",
+    "label": "Drop column \"task\" from \"Organiser\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "task",
+        "table": "Organiser"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"task\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Organiser",
+          "task"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"task\" on \"Organiser\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"task\"",
+        "sql": "ALTER TABLE \"public\".\"Organiser\" DROP COLUMN \"task\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"task\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Organiser",
+          "task"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"task\" on \"Organiser\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.ActionItem",
+    "label": "Create table \"ActionItem\"",
+    "summary": "Creates table \"ActionItem\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "ActionItem"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"ActionItem\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ActionItem\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"ActionItem\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"ActionItem\"",
+        "sql": "CREATE TABLE \"public\".\"ActionItem\" (\n  \"completed\" bool DEFAULT false NOT NULL,\n  \"description\" text NOT NULL,\n  \"dueDate\" timestamptz(3),\n  \"id\" SERIAL NOT NULL,\n  \"organiserId\" int4 NOT NULL,\n  \"owner\" text,\n  \"priority\" text,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"ActionItem\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"ActionItem\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"ActionItem\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "column.Organiser.originalText",
+    "label": "Add column originalText to Organiser",
+    "summary": "Adds column originalText to table Organiser",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Organiser"
+      }
+    },
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "ensure column \"originalText\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Organiser",
+          "originalText"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"originalText\" on \"Organiser\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"originalText\"",
+        "sql": "ALTER TABLE \"public\".\"Organiser\" ADD COLUMN \"originalText\" text DEFAULT ('') NOT NULL"
+      },
+      {
+        "description": "drop temporary default from column \"originalText\"",
+        "sql": "ALTER TABLE \"public\".\"Organiser\" ALTER COLUMN \"originalText\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"originalText\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Organiser",
+          "originalText"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"originalText\" on \"Organiser\""
+        }
+      },
+      {
+        "description": "verify column \"originalText\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "Organiser",
+          "originalText",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"originalText\" has no default after temporary default removal",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "Organiser",
+          "originalText"
+        ]
+      },
+      {
+        "description": "verify column \"originalText\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Organiser",
+          "originalText",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ActionItem.ActionItem_organiserId_idx_71f0ec37",
+    "label": "Create index \"ActionItem_organiserId_idx_71f0ec37\" on \"ActionItem\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ActionItem_organiserId_idx_71f0ec37",
+        "table": "ActionItem"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ActionItem_organiserId_idx_71f0ec37\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ActionItem_organiserId_idx_71f0ec37\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ActionItem_organiserId_idx_71f0ec37\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ActionItem_organiserId_idx_71f0ec37\"",
+        "sql": "CREATE INDEX \"ActionItem_organiserId_idx_71f0ec37\" ON \"public\".\"ActionItem\" (\"organiserId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ActionItem_organiserId_idx_71f0ec37\" exists on \"ActionItem\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ActionItem_organiserId_idx_71f0ec37\"",
+          "i",
+          "I",
+          "\"public\".\"ActionItem\"",
+          "btree",
+          "[\"organiserId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.ActionItem.ActionItem_organiserId_fkey",
+    "label": "Add foreign key \"ActionItem_organiserId_fkey\" on \"ActionItem\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "ActionItem_organiserId_fkey",
+        "table": "ActionItem"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"ActionItem_organiserId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ActionItem_organiserId_fkey",
+          "public",
+          "\"public\".\"ActionItem\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"ActionItem_organiserId_fkey\" on \"ActionItem\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"ActionItem_organiserId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"ActionItem\"\nADD CONSTRAINT \"ActionItem_organiserId_fkey\"\nFOREIGN KEY (\"organiserId\")\nREFERENCES \"public\".\"Organiser\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"ActionItem_organiserId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "ActionItem_organiserId_fkey",
+          "public",
+          "\"public\".\"ActionItem\"",
+          "f",
+          "[\"organiserId\"]",
+          "\"public\".\"Organiser\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  }
+]

@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'9f605b52a488ae111549367380cbe0126824ad2b65fbe8eadd3672fb4c9aed8e'>;
+  StorageHashBase<'7bb0ed2bacd87fb847007f3a602381d4f08713a53815afe4c42eb51439b668e4'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7'>;
@@ -323,22 +323,30 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 >;
 
 export namespace Models {
+  export type public_ActionItem = {
+    completed: FieldOutputTypes['public']['ActionItem']['completed'];
+    description: FieldOutputTypes['public']['ActionItem']['description'];
+    dueDate: FieldOutputTypes['public']['ActionItem']['dueDate'];
+    id: FieldOutputTypes['public']['ActionItem']['id'];
+    organiserId: FieldOutputTypes['public']['ActionItem']['organiserId'];
+    owner: FieldOutputTypes['public']['ActionItem']['owner'];
+    priority: FieldOutputTypes['public']['ActionItem']['priority'];
+    organiser: public_Organiser;
+    readonly [RelationKeys]?: 'organiser';
+  };
   export type public_Organiser = {
     createdAt: FieldOutputTypes['public']['Organiser']['createdAt'];
-    dueDate: FieldOutputTypes['public']['Organiser']['dueDate'];
     id: FieldOutputTypes['public']['Organiser']['id'];
-    owner: FieldOutputTypes['public']['Organiser']['owner'];
-    priority: FieldOutputTypes['public']['Organiser']['priority'];
-    project: FieldOutputTypes['public']['Organiser']['project'];
-    status: FieldOutputTypes['public']['Organiser']['status'];
+    originalText: FieldOutputTypes['public']['Organiser']['originalText'];
     summary: FieldOutputTypes['public']['Organiser']['summary'];
-    task: FieldOutputTypes['public']['Organiser']['task'];
-    readonly [RelationKeys]?: never;
+    actionItems: public_ActionItem[];
+    readonly [RelationKeys]?: 'actionItems';
   };
 }
 
 export declare const models: {
   public: {
+    ActionItem: Models.public_ActionItem;
     Organiser: Models.public_Organiser;
   };
 };
@@ -361,14 +369,22 @@ type ContractBase = Omit<
         readonly kind: 'postgres-schema';
         readonly entries: {
           readonly table: {
-            readonly Organiser: {
+            readonly ActionItem: {
               columns: {
-                readonly createdAt: {
-                  readonly dataType: 'pg/timestamptz';
-                  readonly codecId: 'pg/timestamptz-date@1';
+                readonly completed: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
                   readonly nullable: false;
-                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
-                  readonly typeParams: { readonly precision: 3 };
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
+                  };
+                  readonly many: false;
+                };
+                readonly description: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
                   readonly many: false;
                 };
                 readonly dueDate: {
@@ -388,37 +404,77 @@ type ContractBase = Omit<
                   };
                   readonly many: false;
                 };
+                readonly organiserId: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
                 readonly owner: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
+                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly priority: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
+                  readonly nullable: true;
                   readonly many: false;
                 };
-                readonly project: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'ActionItem_organiserId_idx_71f0ec37';
+                  readonly prefix: 'ActionItem_organiserId_idx';
+                  readonly columns: readonly ['organiserId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ActionItem';
+                    readonly columns: readonly ['organiserId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Organiser';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly Organiser: {
+              columns: {
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
                   readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
-                readonly status: {
+                readonly id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                  readonly many: false;
+                };
+                readonly originalText: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
                   readonly many: false;
                 };
                 readonly summary: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly task: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
@@ -441,21 +497,25 @@ type ContractBase = Omit<
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
   readonly roots: {
+    readonly ActionItem: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'ActionItem';
+    };
     readonly Organiser: { readonly namespace: 'public' & NamespaceId; readonly model: 'Organiser' };
   };
   readonly domain: {
     readonly namespaces: {
       readonly public: {
         readonly models: {
-          readonly Organiser: {
+          readonly ActionItem: {
             readonly fields: {
-              readonly createdAt: {
+              readonly completed: {
                 readonly nullable: false;
-                readonly type: {
-                  readonly kind: 'scalar';
-                  readonly codecId: 'pg/timestamptz-date@1';
-                  readonly typeParams: { readonly precision: 3 };
-                };
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly description: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly dueDate: {
                 readonly nullable: true;
@@ -469,19 +529,62 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
-              readonly owner: {
+              readonly organiserId: {
                 readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly owner: {
+                readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly priority: {
-                readonly nullable: false;
+                readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly project: {
+            };
+            readonly relations: {
+              readonly organiser: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Organiser';
+                };
+                readonly cardinality: 'N:1';
                 readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+                readonly on: {
+                  readonly localFields: readonly ['organiserId'];
+                  readonly targetFields: readonly ['id'];
+                };
               };
-              readonly status: {
+            };
+            readonly storage: {
+              readonly table: 'ActionItem';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly completed: { readonly column: 'completed' };
+                readonly description: { readonly column: 'description' };
+                readonly dueDate: { readonly column: 'dueDate' };
+                readonly id: { readonly column: 'id' };
+                readonly organiserId: { readonly column: 'organiserId' };
+                readonly owner: { readonly column: 'owner' };
+                readonly priority: { readonly column: 'priority' };
+              };
+            };
+          };
+          readonly Organiser: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly originalText: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
@@ -489,25 +592,28 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly task: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+            };
+            readonly relations: {
+              readonly actionItems: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ActionItem';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['organiserId'];
+                };
               };
             };
-            readonly relations: Record<string, never>;
             readonly storage: {
               readonly table: 'Organiser';
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly createdAt: { readonly column: 'createdAt' };
-                readonly dueDate: { readonly column: 'dueDate' };
                 readonly id: { readonly column: 'id' };
-                readonly owner: { readonly column: 'owner' };
-                readonly priority: { readonly column: 'priority' };
-                readonly project: { readonly column: 'project' };
-                readonly status: { readonly column: 'status' };
+                readonly originalText: { readonly column: 'originalText' };
                 readonly summary: { readonly column: 'summary' };
-                readonly task: { readonly column: 'task' };
               };
             };
           };

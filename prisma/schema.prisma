@@ -1,17 +1,15 @@
-generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
-}
+// use prisma-8
 
-datasource db {
-  provider = "postgresql"
+capabilities {
+  +postgres18
+  +postgresDriver
 }
 
 model Organiser {
-  id          Int          @id @default(autoincrement())
+  id           Int          @id @default(autoincrement())
   originalText String
-  summary     String
-  createdAt   DateTime     @default(now())
+  summary      String
+  createdAt    DateTime     @default(now())
 
   actionItems ActionItem[]
 }

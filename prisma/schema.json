@@ -4,6 +4,10 @@
   "target": "postgres",
   "profileHash": "920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7",
   "roots": {
+    "ActionItem": {
+      "model": "ActionItem",
+      "namespace": "public"
+    },
     "Organiser": {
       "model": "Organiser",
       "namespace": "public"
@@ -13,16 +17,20 @@
     "namespaces": {
       "public": {
         "models": {
-          "Organiser": {
+          "ActionItem": {
             "fields": {
-              "createdAt": {
+              "completed": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-date@1",
-                  "kind": "scalar",
-                  "typeParams": {
-                    "precision": 3
-                  }
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "description": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
                 }
               },
               "dueDate": {
@@ -42,28 +50,94 @@
                   "kind": "scalar"
                 }
               },
-              "owner": {
+              "organiserId": {
                 "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "owner": {
+                "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
               "priority": {
-                "nullable": false,
+                "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
+              }
+            },
+            "relations": {
+              "organiser": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "organiserId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Organiser",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "completed": {
+                  "column": "completed"
+                },
+                "description": {
+                  "column": "description"
+                },
+                "dueDate": {
+                  "column": "dueDate"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "organiserId": {
+                  "column": "organiserId"
+                },
+                "owner": {
+                  "column": "owner"
+                },
+                "priority": {
+                  "column": "priority"
+                }
               },
-              "project": {
+              "namespaceId": "public",
+              "table": "ActionItem"
+            }
+          },
+          "Organiser": {
+            "fields": {
+              "createdAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/text@1",
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
-              "status": {
+              "originalText": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/text@1",
@@ -76,44 +150,38 @@
                   "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
-              },
-              "task": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
+              }
+            },
+            "relations": {
+              "actionItems": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "organiserId"
+                  ]
+                },
+                "to": {
+                  "model": "ActionItem",
+                  "namespace": "public"
                 }
               }
             },
-            "relations": {},
             "storage": {
               "fields": {
                 "createdAt": {
                   "column": "createdAt"
                 },
-                "dueDate": {
-                  "column": "dueDate"
-                },
                 "id": {
                   "column": "id"
                 },
-                "owner": {
-                  "column": "owner"
-                },
-                "priority": {
-                  "column": "priority"
-                },
-                "project": {
-                  "column": "project"
-                },
-                "status": {
-                  "column": "status"
+                "originalText": {
+                  "column": "originalText"
                 },
                 "summary": {
                   "column": "summary"
-                },
-                "task": {
-                  "column": "task"
                 }
               },
               "namespaceId": "public",
@@ -129,19 +197,21 @@
       "public": {
         "entries": {
           "table": {
-            "Organiser": {
+            "ActionItem": {
               "columns": {
-                "createdAt": {
-                  "codecId": "pg/timestamptz-date@1",
-                  "dataType": "pg/timestamptz",
+                "completed": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
                   "default": {
-                    "expression": "now()",
-                    "kind": "function"
+                    "kind": "literal",
+                    "value": false
                   },
-                  "nullable": false,
-                  "typeParams": {
-                    "precision": 3
-                  }
+                  "nullable": false
+                },
+                "description": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
                 },
                 "dueDate": {
                   "codecId": "pg/timestamptz-date@1",
@@ -160,32 +230,90 @@
                   },
                   "nullable": false
                 },
+                "organiserId": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
                 "owner": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
-                  "nullable": false
+                  "nullable": true
                 },
                 "priority": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
+                  "nullable": true
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "ActionItem_organiserId_idx_71f0ec37"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "organiserId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "ActionItem"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Organiser"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "organiserId"
+                  ],
+                  "name": "ActionItem_organiserId_idx_71f0ec37",
+                  "prefix": "ActionItem_organiserId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": []
+            },
+            "Organiser": {
+              "columns": {
+                "createdAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
                   "nullable": false
                 },
-                "project": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
-                },
-                "status": {
+                "originalText": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
                 },
                 "summary": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
-                },
-                "task": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
@@ -206,7 +334,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "9f605b52a488ae111549367380cbe0126824ad2b65fbe8eadd3672fb4c9aed8e"
+    "storageHash": "7bb0ed2bacd87fb847007f3a602381d4f08713a53815afe4c42eb51439b668e4"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",
