@@ -1,15 +1,10 @@
 import "dotenv/config";
+import { defineConfig as ormConfig } from "@prisma/orm-postgres/config";
 import { definePrismaConfig } from "prisma/config";
 
 export default definePrismaConfig({
-  orm: {
-    schema: "./prisma/schema.prisma",
-    datasource: {
-      url: process.env.DATABASE_URL,
-    },
-  },
-
-  skills: {
-    agents: ["claude", "cursor", "agents", "devin"],
-  },
+  orm: ormConfig({
+    contract: "./prisma/schema.prisma",
+    db: { connection: process.env.DATABASE_URL! },
+  }),
 });
