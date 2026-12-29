@@ -38,16 +38,25 @@ saveRouter.post("/", async (req, res) => {
   }
 });
 
+
 saveRouter.get("/", async (req, res) => {
   try {
-    const organisers = await prisma.orm.public.Organiser.include("actionItems").all();
+    const organisers = await prisma.organiser.findMany({
+      include: {
+        actionItems: true
+      }
+    });
+
     res.json(organisers);
+
   } catch (error) {
     console.error(error);
+
     res.status(500).json({
-      message: "Failed to load organiser data",
+      message: "Failed to load organiser data"
     });
   }
 });
+
 
 export default saveRouter;
