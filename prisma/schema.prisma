@@ -16,11 +16,12 @@ model Organiser {
 
 model ActionItem {
   id          Int       @id @default(autoincrement())
-  description String
+  task        String
   owner       String?
-  dueDate     DateTime?
+  dueDate     String?
   priority    String?
-  completed   Boolean   @default(false)
+  project     String?
+  status      String
 
   organiserId Int
   organiser   Organiser @relation(fields: [organiserId], references: [id], onDelete: Cascade)
