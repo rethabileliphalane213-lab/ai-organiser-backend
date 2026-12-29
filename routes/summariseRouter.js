@@ -32,12 +32,13 @@ Return valid JSON only. Do not include Markdown code fences or additional explan
             }
         )
     const message = results.result.choices[0].message.content
+    const objdData = JSON.parse(message)
     console.log("here are the results:",results);
     console.log("here are the results:",message);
     
 res.json({
   success:true,
-  message
+  message:objdData
 });
 
   }catch(e){
