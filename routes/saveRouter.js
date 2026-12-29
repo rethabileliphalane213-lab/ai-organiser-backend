@@ -41,11 +41,7 @@ saveRouter.post("/", async (req, res) => {
 
 saveRouter.get("/", async (req, res) => {
   try {
-    const organisers = await prisma.organiser.findMany({
-      include: {
-        actionItems: true
-      }
-    });
+    const organisers = await prisma.orm.public.Organiser.include("actionItems").all();
 
     res.json({data:organisers});
 
