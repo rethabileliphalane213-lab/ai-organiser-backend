@@ -31,8 +31,14 @@ Return valid JSON only. Do not include Markdown code fences or additional explan
                 ]
             }
         )
-    const message = results.result.choices[0].message.content
-    const objdData = JSON.parse(message)
+  let message = results.result.choices[0].message.content
+
+message = message
+  .replace(/```json/g, "")
+  .replace(/```/g, "")
+  .trim()
+
+const organisedData = JSON.parse(message)
     console.log("here are the results:",results);
     console.log("here are the results:",message);
     
