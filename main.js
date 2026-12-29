@@ -4,9 +4,12 @@ import cors from "./routes/cors.js"
 import ai from"./routes/ai-model-config.js"
 import run from "./routes/ai-cloufire.js"
 import summariseRouter from "./routes/summariseRouter.js"
+import saveRouter from "./routes/saveRouter.js"
 app.use(express.json())
 app.use(cors)
 
+
+app.use("/save",saveRouter)
 app.use("/summarise",summariseRouter)
 app.post("/", async (req, res) => {
     try {
