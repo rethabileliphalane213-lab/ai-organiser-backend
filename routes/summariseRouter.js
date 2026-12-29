@@ -35,11 +35,15 @@ Return valid JSON only. Do not include Markdown code fences or additional explan
     console.log("here are the results:",results);
     console.log("here are the results:",message);
     
-res.json(message);
+res.json({
+  success:true,
+  message
+});
 
   }catch(e){
     console.log("error while organising text check:",e)
     res.json({
+      success:false,
       message:"Error occured while working with data "
     })
   }
