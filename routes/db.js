@@ -1,21 +1,17 @@
 import "dotenv/config";
 
-import { PrismaClient } from "../generated/prisma/client.ts";
-import { PrismaPg } from "@prisma/adapter-pg";
-import pg from "pg";
+import postgres from "@prisma/orm-postgres/runtime";
+import { contractFromJson } from "@prisma/orm-postgres/static";
+import { createRequire } from "node:module";
 
-const { Pool } = pg;
+const require = createRequire(import.meta.url);
+const contractJson = require("../prisma/schema.json");
 
-const pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
+export const contract = contractFromJson(contractJson);
+
+const db = postgres({
+  contract,
+  url: process.env.DATABASE_URL,
 });
 
-const adapter = new PrismaPg(pool);
-
-const prisma = new PrismaClient({
-    adapter
-})
-
-
-export default prisma;
-
+export default db;

@@ -1,51 +1,23 @@
-import express from "express"
-const app=express()
-import cors from "./routes/cors.js"
-import ai from"./routes/ai-model-config.js"
-import run from "./routes/ai-cloufire.js"
-import summariseRouter from "./routes/summariseRouter.js"
-import saveRouter from "./routes/saveRouter.js"
-app.use(express.json())
-app.use(cors)
+import "dotenv/config";
+import express from "express";
+import cors from "./routes/cors.js";
+import saveRouter from "./routes/saveRouter.js";
+import summariseRouter from "./routes/summariseRouter.js";
 
+const app = express();
 
-app.use("/save",saveRouter)
-app.use("/summarise",summariseRouter)
-app.post("/", async (req, res) => {
-    try {
-        const results = await run(
-            "@cf/zai-org/glm-4.7-flash",
-            {
-                messages: [
-                    {
-                        role: "system",
-                        content: "Reply with exactly: Cloudflare connection successful."
-                    },
-                    {
-                        role: "user",
-                        content: "Test the connection."
-                    }
-                ]
-            }
-        )
+app.use(express.json());
+app.use(cors);
 
-       res.json({
-    message: results.result.choices[0].message.content
-})
+app.use("/save", saveRouter);
+app.use("/summarise", summariseRouter);
 
-    } catch (e) {
-        console.error(e)
+app.get("/", (req, res) => {
+  res.json({ status: "ok" });
+});
 
-        res.status(500).json({
-            error: "Failed to connect"
-        })
-    }
-})
+const port = 3000;
 
-
-
-const port=3000
-
-app.listen(port,()=>{
-    console.log("port is running on",port)
-})
+app.listen(port, () => {
+  console.log("port is running on", port);
+});

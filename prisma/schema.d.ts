@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'d6fbd296fe60530f5093cfe20fdcf73c18f8391b3fdd83d05600819dc57af300'>;
+  StorageHashBase<'d135dc30336c93c6733e0c1478eeae06632d7bfe1e1d9a5883a16aa19629016f'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7'>;
@@ -338,7 +338,6 @@ export namespace Models {
   export type public_Organiser = {
     createdAt: FieldOutputTypes['public']['Organiser']['createdAt'];
     id: FieldOutputTypes['public']['Organiser']['id'];
-    originalText: FieldOutputTypes['public']['Organiser']['originalText'];
     summary: FieldOutputTypes['public']['Organiser']['summary'];
     actionItems: public_ActionItem[];
     readonly [RelationKeys]?: 'actionItems';
@@ -470,12 +469,6 @@ type ContractBase = Omit<
                   };
                   readonly many: false;
                 };
-                readonly originalText: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
                 readonly summary: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
@@ -587,10 +580,6 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
-              readonly originalText: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
               readonly summary: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -615,7 +604,6 @@ type ContractBase = Omit<
               readonly fields: {
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly id: { readonly column: 'id' };
-                readonly originalText: { readonly column: 'originalText' };
                 readonly summary: { readonly column: 'summary' };
               };
             };
