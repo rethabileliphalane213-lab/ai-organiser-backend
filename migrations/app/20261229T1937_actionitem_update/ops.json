@@ -1,0 +1,328 @@
+[
+  {
+    "id": "renameColumn.ActionItem.description",
+    "label": "Rename column \"ActionItem\".\"description\" to \"task\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "task",
+        "table": "ActionItem"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"description\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ActionItem",
+          "description"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"description\" on \"ActionItem\""
+        }
+      },
+      {
+        "description": "ensure column \"task\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ActionItem",
+          "task"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"task\" on \"ActionItem\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"description\" to \"task\"",
+        "sql": "ALTER TABLE \"public\".\"ActionItem\" RENAME COLUMN \"description\" TO \"task\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"task\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ActionItem",
+          "task"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"task\" on \"ActionItem\""
+        }
+      },
+      {
+        "description": "verify column \"description\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ActionItem",
+          "description"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"description\" on \"ActionItem\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.ActionItem.completed",
+    "label": "Drop column \"completed\" from \"ActionItem\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "completed",
+        "table": "ActionItem"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"completed\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ActionItem",
+          "completed"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"completed\" on \"ActionItem\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"completed\"",
+        "sql": "ALTER TABLE \"public\".\"ActionItem\" DROP COLUMN \"completed\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"completed\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ActionItem",
+          "completed"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"completed\" on \"ActionItem\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "column.public.ActionItem.project",
+    "label": "Add column \"project\" to \"ActionItem\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "project",
+        "table": "ActionItem"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"project\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ActionItem",
+          "project"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"project\" on \"ActionItem\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"project\"",
+        "sql": "ALTER TABLE \"public\".\"ActionItem\" ADD COLUMN \"project\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"project\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ActionItem",
+          "project"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"project\" on \"ActionItem\""
+        }
+      },
+      {
+        "description": "verify column \"project\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "ActionItem",
+          "project",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alterType.ActionItem.dueDate",
+    "label": "Alter type of \"ActionItem\".\"dueDate\" to text",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "dueDate",
+        "table": "ActionItem"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"dueDate\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ActionItem",
+          "dueDate"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"dueDate\" on \"ActionItem\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"dueDate\" to text",
+        "sql": "ALTER TABLE \"public\".\"ActionItem\" ALTER COLUMN \"dueDate\" TYPE text USING \"dueDate\"::text",
+        "meta": {
+          "convertedColumn": {
+            "table": "ActionItem",
+            "column": "dueDate",
+            "by": "cast"
+          }
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"dueDate\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "ActionItem",
+          "dueDate",
+          "text"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  },
+  {
+    "id": "column.ActionItem.status",
+    "label": "Add column status to ActionItem",
+    "summary": "Adds column status to table ActionItem",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "ActionItem"
+      }
+    },
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "ensure column \"status\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ActionItem",
+          "status"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"status\" on \"ActionItem\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"status\"",
+        "sql": "ALTER TABLE \"public\".\"ActionItem\" ADD COLUMN \"status\" text DEFAULT ('') NOT NULL"
+      },
+      {
+        "description": "drop temporary default from column \"status\"",
+        "sql": "ALTER TABLE \"public\".\"ActionItem\" ALTER COLUMN \"status\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"status\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ActionItem",
+          "status"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"status\" on \"ActionItem\""
+        }
+      },
+      {
+        "description": "verify column \"status\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "ActionItem",
+          "status",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"status\" has no default after temporary default removal",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "ActionItem",
+          "status"
+        ]
+      },
+      {
+        "description": "verify column \"status\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "ActionItem",
+          "status",
+          "text"
+        ]
+      }
+    ]
+  }
+]

@@ -2,9 +2,9 @@
 
 ## Product intent & audience
 
-- Task/organiser app. Model shift: `Organiser` now stores raw captured text (`originalText`) plus a generated `summary` (only `id`, `originalText`, `summary`, `createdAt` remain; the six old fields — task, priority, owner, project, dueDate, status — were removed while the table was empty).
-- New `ActionItem` table (description, owner, dueDate, priority, completed) linked to `Organiser` with cascade delete — suggests an intent-capture → AI-extracted action items flow.
-- Backend also answers AI requests via Google Gemini (`@google/genai`), with `routes/ai` intended to host AI endpoints, likely to generate summaries/action items from `originalText`.
+- Task/organiser app. `Organiser` stores raw captured text (`originalText`) plus a generated `summary` (fields: `id`, `originalText`, `summary`, `createdAt`).
+- `ActionItem` table linked to `Organiser` with cascade delete — supports an intent-capture → AI-extracted action items flow. Current fields: `id`, `task` (renamed from `description`), `owner`, `dueDate` (text, so fuzzy values like "next Friday" are allowed), `priority`, `project` (optional), `status` (required). `completed` was dropped.
+- Backend answers AI requests via Google Gemini (`@google/genai`); `routes/ai` intended to host AI endpoints, likely generating summaries/action items from `originalText`.
 
 ## Brand personality & voice
 
@@ -16,12 +16,13 @@
 
 ## Decisions, constraints & rationale
 
-- Prisma 8 is the ORM; no `migrate dev` — multi-step flow (generate migration, then apply) with required capability declarations/header. The user's hand-edited schema was missing the Prisma 8 header/capabilities block; it was added for them.
-- Latest migration (Organiser restructure + ActionItem) was applied directly in Supabase because `.env` still points at an unreachable local Postgres; migration SQL is saved in the `migrations` folder.
-- Database is Supabase (Postgres). RLS is enabled with open read/write policies — temporary; tighten before production.
+- Prisma 8 is the ORM; no `migrate dev` — multi-step flow (generate migration, then apply) with required capability declarations/header. Hand-edited schema must include the Prisma 8 header/capabilities block.
+- Database is Supabase (Postgres); migrations are applied directly in Supabase because `.env` points at an unreachable local Postgres. Migration SQL is saved in the `migrations` folder.
+- RLS is enabled with open read/write policies — temporary; tighten before production.
 - App code and `.env` still reference the localhost connection string, so the app cannot see the applied schema until it points at Supabase.
 - Express + CORS server; both missing from dependencies — install before running. CORS setup has a typo (`process.env` referenced without a variable name) that breaks startup.
 - Gemini client to be wired into `routes/ai` as server-side proxying of AI requests.
+- Schema changes are safe when tables are empty; user has iterated on schema multiple times, so re-verify current fields before assuming.
 
 ## Open questions & assumptions
 

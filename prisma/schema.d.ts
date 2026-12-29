@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'7bb0ed2bacd87fb847007f3a602381d4f08713a53815afe4c42eb51439b668e4'>;
+  StorageHashBase<'d6fbd296fe60530f5093cfe20fdcf73c18f8391b3fdd83d05600819dc57af300'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7'>;
@@ -324,13 +324,14 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 
 export namespace Models {
   export type public_ActionItem = {
-    completed: FieldOutputTypes['public']['ActionItem']['completed'];
-    description: FieldOutputTypes['public']['ActionItem']['description'];
     dueDate: FieldOutputTypes['public']['ActionItem']['dueDate'];
     id: FieldOutputTypes['public']['ActionItem']['id'];
     organiserId: FieldOutputTypes['public']['ActionItem']['organiserId'];
     owner: FieldOutputTypes['public']['ActionItem']['owner'];
     priority: FieldOutputTypes['public']['ActionItem']['priority'];
+    project: FieldOutputTypes['public']['ActionItem']['project'];
+    status: FieldOutputTypes['public']['ActionItem']['status'];
+    task: FieldOutputTypes['public']['ActionItem']['task'];
     organiser: public_Organiser;
     readonly [RelationKeys]?: 'organiser';
   };
@@ -371,27 +372,10 @@ type ContractBase = Omit<
           readonly table: {
             readonly ActionItem: {
               columns: {
-                readonly completed: {
-                  readonly dataType: 'pg/bool';
-                  readonly codecId: 'pg/bool@1';
-                  readonly nullable: false;
-                  readonly default: {
-                    readonly kind: 'literal';
-                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
-                  };
-                  readonly many: false;
-                };
-                readonly description: {
+                readonly dueDate: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly dueDate: {
-                  readonly dataType: 'pg/timestamptz';
-                  readonly codecId: 'pg/timestamptz-date@1';
                   readonly nullable: true;
-                  readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
                 readonly id: {
@@ -420,6 +404,24 @@ type ContractBase = Omit<
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly project: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly status: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly task: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
                   readonly many: false;
                 };
               };
@@ -509,21 +511,9 @@ type ContractBase = Omit<
         readonly models: {
           readonly ActionItem: {
             readonly fields: {
-              readonly completed: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
-              };
-              readonly description: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
               readonly dueDate: {
                 readonly nullable: true;
-                readonly type: {
-                  readonly kind: 'scalar';
-                  readonly codecId: 'pg/timestamptz-date@1';
-                  readonly typeParams: { readonly precision: 3 };
-                };
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly id: {
                 readonly nullable: false;
@@ -539,6 +529,18 @@ type ContractBase = Omit<
               };
               readonly priority: {
                 readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly project: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly status: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly task: {
+                readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
             };
@@ -560,13 +562,14 @@ type ContractBase = Omit<
               readonly table: 'ActionItem';
               readonly namespaceId: 'public';
               readonly fields: {
-                readonly completed: { readonly column: 'completed' };
-                readonly description: { readonly column: 'description' };
                 readonly dueDate: { readonly column: 'dueDate' };
                 readonly id: { readonly column: 'id' };
                 readonly organiserId: { readonly column: 'organiserId' };
                 readonly owner: { readonly column: 'owner' };
                 readonly priority: { readonly column: 'priority' };
+                readonly project: { readonly column: 'project' };
+                readonly status: { readonly column: 'status' };
+                readonly task: { readonly column: 'task' };
               };
             };
           };
