@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Organiser {
+  id          Int          @id @default(autoincrement())
+
+  summary     String
+  task        String
+  createdAt   DateTime     @default(now())
+  priority     String
+  owner       String
+  project       String
+  dueDate     DateTime?
+  status       String
+  
+  
+  
+  
+ 
+}
+
