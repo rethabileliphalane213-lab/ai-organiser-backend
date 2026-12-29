@@ -5,14 +5,24 @@ const summariseRouter=Router()
 
 summariseRouter.post("/" ,async(req,res)=>{
   const {text}=req.body
+  try{ 
  const results= await run(
             "@cf/zai-org/glm-4.7-flash",
             {
                 messages: [
                     {
                         role: "system",
-                        content: "return a short summary and a list of action items, with an owner and a due date where the text gives in json
-them."
+                        content: `You are an AI organiser.
+Analyse the user's notes and return a JSON object with:
+- summary: a short summary of the notes.
+- tasks: an array of action items.
+Each task must contain:
+- task: description of the action item.
+- owner: the person responsible, or null if not specified.
+- dueDate: the due date, or null if not specified.
+- priority: high, medium, or low. Use medium if priority is unclear.
+
+Return valid JSON only. Do not include Markdown code fences or additional explanations.`
                     },
                     {
                         role: "user",
@@ -21,7 +31,18 @@ them."
                 ]
             }
         )
+    const message = results.result.choices[0].message.content
+    console.log("here are the results:",results);
+    console.log("here are the results:",message);
+    
+res.json(message);
 
+  }catch(e){
+    console.log("error while organising text check:",e)
+    res.json({
+      message:"Error occured while working with data "
+    })
+  }
 
 
 
