@@ -140,6 +140,7 @@ PORT=4000
 DATABASE_URL=your_postgresql_connection_string
 CLOUDFLARE_ACCOUNT_ID=your_cloudflare_account_id
 CLOUDFLARE_API_TOKEN=your_cloudflare_api_token
+FRONTEND_URL=your_frontend_link
 ```
 
 Replace the placeholder values with your own credentials.
